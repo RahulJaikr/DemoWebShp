@@ -161,8 +161,8 @@ public class MultipleProductTest extends BaseTest {
 			Map<String, String> expectd = expectedData.get(expectedProductName);
 			Map<String, String> actual = actualDataVerification.get(expectedProductName);
 
-//			System.out.println(expectd);
 //			System.out.println("           ==============          ");
+			System.out.println("           ==============          ");
 //			System.out.println(actual);
 			for (String key : expectd.keySet()) {
 				String expectedValue = expectd.get(key);
