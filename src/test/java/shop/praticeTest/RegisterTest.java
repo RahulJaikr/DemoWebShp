@@ -1,4 +1,4 @@
-package shop.test;
+package shop.praticeTest;
 
 import java.util.HashMap;
 

@@ -18,12 +18,28 @@ import org.testng.annotations.BeforeTest;
 public class BaseTest 
 {
 	public WebDriver driver;
-	
+	public Properties prop;
+//	public  void readFile() throws IOException
+//	{
+//		String filePath = "src/test/resources/Global.properties";
+//		FileInputStream fis = new FileInputStream(filePath);
+//		Properties prop = new Properties();
+//		prop.load(fis);
+//	String browserName =	prop.getProperty("browser");
+//	return browserName;
+//	}
 	@BeforeMethod
 	public void launch() throws IOException
 	{
+		String filePath = "src/test/resources/Global.properties";
+		FileInputStream fis = new FileInputStream(filePath);
+		Properties prop = new Properties();
+		prop.load(fis);
 		
-	String browserName=	readFile() ;
+		String browserName = System.getProperty("browserName") != null 
+                ? System.getProperty("browserName") 
+                : prop.getProperty("browser");
+		
 	if (browserName.equalsIgnoreCase("chrome"))
 	{
 		System.setProperty("webdriver.http.factory", "jdk-http-client");
@@ -60,15 +76,7 @@ public class BaseTest
     
 	
 	}
-	public String readFile() throws IOException
-	{
-		String filePath = "src/test/resources/Global.properties";
-		FileInputStream fis = new FileInputStream(filePath);
-		Properties prop = new Properties();
-		prop.load(fis);
-	String browserName =	prop.getProperty("browser");
-	return browserName;
-	}
+	
 	
 	@AfterMethod
 	public void tearDown()

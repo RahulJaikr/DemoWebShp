@@ -2,9 +2,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Suite" verbose="1" parallel="tests" thread-count="3">
 
-  <listeners>
-    <listener class-name="shop.uttils.Listener"/>
-  </listeners>
+ 
 
   <test name="Test" >
   <groups>
@@ -12,13 +10,13 @@
   </groups>
     <classes>
       
-      <class name="shop.test.RegisterTest"/>
+      <class name="shop.praticeTest.RegisterTest"/>
       
     </classes>
   </test>
   <test name="register" >
     <classes>
-      <class name="shop.test.RegisterTest"/>
+      <class name="shop.praticeTest.RegisterTest"/>
    
     </classes>
   </test>

@@ -1,32 +1,43 @@
-package shop.test;
+package shop.praticeTest;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import shop.base.BaseTest;
-import shop.main.AddProdcutToCart5;
+import shop.main.AddProdcutToCart3;
+import shop.main.CheckOutPage;
 import shop.main.ProdcutPage;
-import shop.main.ProdcutPage2;
-import shop.main.ProdcutPage3;
-import shop.main.ShoppingCartPage2;
+import shop.main.RegisterPage;
+import shop.main.ShoppingCartPage;
 import shop.uttils.ExcelUtils;
 
-
-public class MultipleProductTest extends BaseTest {
+public class ProductTest extends BaseTest {
 
 	public Map<String, Map<String, String>> expectedData = new HashMap<>();
 
 	@Test
-	public void addFirst() throws InterruptedException {
+	public void checkProdcutOnTheCart() {
+		ProdcutPage pp = new ProdcutPage(driver);
+		pp.loginDeatils();
+		pp.goToTheProductCart();
+		pp.listOfProduct();
 
+		HashMap<String, Double> map = new HashMap<String, Double>();
+		map.put("Simple Computer", 800.00);
+		map.put("Desktop PC with CDRW", 500.00);
+		pp.addProductToCart(map);
+	}
+
+	@Test(groups = {"sanity"})
+	public void checkProcessorDeatils() throws Exception {
+
+		ShoppingCartPage scp = new ShoppingCartPage(driver);
 		String filePath = "src/test/resources/RegisterData.xlsx";
+
 		String processorR = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 0);
 		String ramR = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 1);
 		String hdd = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 2);
@@ -39,65 +50,46 @@ public class MultipleProductTest extends BaseTest {
 		String dektopTypeD = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 10);
 		String desktopTypeR = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 14);
 		String ramD = ExcelUtils.getCellValue(filePath, "Sheet2", 1, 12);
-		// driver.get("https://demowebshop.tricentis.com");
+		driver.get("https://demowebshop.tricentis.com");
 		String quntity1 = "1";
 
-		ProdcutPage3 pp3 = new ProdcutPage3(driver);
-		// All the header names in which under we will get productname
-		
-		Map<String, String> headerName = new HashMap();
-		headerName.put("Books", null);
-		headerName.put("Computers", "Desktops");
-		/// headerName.put("Electronics", "Camera, photo");
-		headerName.put("Apparel & Shoes", null);
-
-		Map<String, List<String>> productMap = new HashMap();
-		productMap.put("Books", Arrays.asList("Computing and Internet", "Fiction"));
-		productMap.put("Computers", Arrays.asList("Build your own computer", "Build your own expensive computer"));
-		// productMap.put("Electronics",Arrays.asList("Digital SLR Camera 12.2
-		// Mpixel"));
-		productMap.put("Apparel & Shoes", Arrays.asList("Casual Golf Belt", "Blue and green Sneaker"));
-
-
-		// giving details for desktop
-		Map<String, String> desktopConfig = new HashMap();
-		desktopConfig.put("ProcessorR", processorR);
-		desktopConfig.put("ProcessorD", processorD);
-		desktopConfig.put("RamD", ramD);
-		desktopConfig.put("RamR", ramR);
-		desktopConfig.put("HDD", hdd);
-		desktopConfig.put("Software1", software1);
-		desktopConfig.put("Software2", software4);
-		desktopConfig.put("OS2", OS2);
-		desktopConfig.put("OS", OS);
-
-		String ownE = "2060.00";
-		String ownC = "1455.00";
-
-		// Creating product page 2 object
-
-		pp3.loginDeatils();
-
-		AddProdcutToCart5 ap5 = new AddProdcutToCart5(driver);
-		// Selecting header based on the map
-		Map<String,Double>proNameandPrice=	pp3.selectCatagorey(headerName, productMap, desktopConfig);
-
-		
-		System.out.println("Here i am printing the actual price of all the prodcut"+pp3.productNamePrice);
-		ShoppingCartPage2 scp2 = new ShoppingCartPage2(driver);
-		
-		System.out.println(ap5.productNameAndPrices);
-		
-		
-		scp2.getCartData();
-		// ✅ VERIFICATION - Add this part
-
-		// scp2.clickOnTheShoppingCartLink();
-
 		ArrayList<String> al = new ArrayList();
-		
 		al.add(software1);
 		al.add(software4);
+
+		// Add products to cart
+		ProdcutPage pp = new ProdcutPage(driver);
+		pp.loginDeatils();
+		pp.goToTheProductCart();
+		pp.listOfProduct();
+
+		// calling method giveing the example of HashMap
+		HashMap<String, Double> map = new HashMap<String, Double>();
+		map.put("Build your own expensive computer", 800.00);
+		pp.selectProdcut(map);
+
+		// Add first computer
+		AddProdcutToCart3 aptc = new AddProdcutToCart3(driver);
+		double totalPriceOfP1 = aptc.buildYourOwnExpensiveComputer(processorR, ramR, hdd, software1, quntity1);
+
+		String ownE = Double.toString(totalPriceOfP1);
+
+		// Add products to cart 2
+		driver.navigate().back();
+		pp.goToTheProductCart();
+
+		HashMap<String, Double> map2 = new HashMap<String, Double>();
+		map2.put("Build your own computer", 800.00);
+
+		// Add Second Computer
+		pp.selectProdcut(map2);
+
+		double totalPriceOfP2 = aptc.buildYourOwnComputer(processorD, ramD, hdd, al, quntity1, OS2);
+		String ownC = Double.toString(totalPriceOfP2);
+
+		// ✅ VERIFICATION - Add this part
+
+		scp.clickOnTheShoppingCartLink();
 
 		Map<String, String> computer1 = new HashMap<>();
 		computer1.put("Processor", processorR);
@@ -120,10 +112,10 @@ public class MultipleProductTest extends BaseTest {
 		shoes.put("Size", "9");
 		shoes.put("Color", "White");
 		shoes.put("quntity", quntity1);
-		shoes.put("Price", "1.00");
-
+		shoes.put("Price","1.00");
+		
 		Map<String, String> belt = new HashMap<>();
-		belt.put("Price", "1.00");
+		belt.put("Price","1.00");
 		belt.put("quntity", quntity1);
 
 		Map<String, String> book1 = new HashMap<>();
@@ -139,16 +131,16 @@ public class MultipleProductTest extends BaseTest {
 		expectedData.put("Blue and green Sneaker", shoes);
 		expectedData.put("Casual Golf Belt", belt);
 		expectedData.put("Computing and Internet", book1);
-		expectedData.put("Fiction", book2);
+		expectedData.put("Computing and Internet", book2);
+		
+		Map<String, Map<String, String>> actualData = scp.getCartData();
 
-		
-		Map<String, Map<String, String>> actualData = scp2.getCartData();
-		
 		verifyProductFromUIExcpetced(actualData);
+
+		scp.checkOut();
+		billingTest();
 	}
 
-	
-	
 	public void verifyProductFromUIExcpetced(Map<String, Map<String, String>> actualDataVerification) {
 
 		for (String expectedProductName : expectedData.keySet()) {
@@ -175,7 +167,7 @@ public class MultipleProductTest extends BaseTest {
 					if (actualValue == null) {
 						Assert.fail("❌ " + key + " not found for " + expectedProductName);
 					} else if (actualValue.contains(expectedValue)) {
-					 System.out.println("✅ PASS: " + key + " - " + expectedValue);
+						// System.out.println("✅ PASS: " + key + " - " + expectedValue);
 					} else {
 						Assert.fail("❌ " + key + " mismatch for " + expectedProductName + " | Expected: "
 								+ expectedValue + " | Actual: " + actualValue);
@@ -186,6 +178,38 @@ public class MultipleProductTest extends BaseTest {
 		}
 
 	}
+
+	public void billingTest() throws Exception {
+		CheckOutPage cop = new CheckOutPage(driver);
+
+		String filePath = "src/test/resources/RegisterData.xlsx";
+
+		// Customer Information - Sheet3
+		String firstName = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 0);
+		String lastName = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 1);
+		String email = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 2);
+		String company = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 3);
+		String country = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 4);
+		String state = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 5);
+		String city = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 6);
+		String address1 = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 7);
+		String address2 = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 8);
+		String zipCode = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 9);
+		String phoneNumber = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 10);
+		String faxNumber = ExcelUtils.getCellValue(filePath, "Sheet3", 1, 11);
+		cop.enterBillingDeatils(firstName, lastName, email, company, country, state, city, address1, address2, zipCode,
+				phoneNumber);
+
+		cop.confirmOrder();
+
+	}
+
+	private void addSoftwareIfNotEmpty(ArrayList<String> all, String SoftwareAL) {
+		if (SoftwareAL != null & !SoftwareAL.trim().isEmpty()) {
+			all.add(SoftwareAL);
+		}
+	}
+
 	private String combineSoftware(ArrayList<String> listedSoftware) {
 		if (listedSoftware.isEmpty()) {
 			return "";

@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.testng.annotations.Test;
+
 public class StringClass1 {
 
 	public static void main(String[] args)
@@ -45,6 +47,18 @@ public class StringClass1 {
 		sc.mapTest();
 	}
 
+	
+	public void stringTest()
+	{
+		String text = "Hello Hi there is Automation Opening";
+		
+		Map<Character, Integer> checkOcuurance = new HashMap();
+		
+		for (int i=0;i<checkOcuurance.size();i++)
+		{
+			
+		}
+	}
 	public void mapTest() {
 		Map<String, Map<String, String>> productDetails = new HashMap<>();
 
@@ -129,5 +143,17 @@ public class StringClass1 {
 		if (SoftwareAL != null & !SoftwareAL.trim().isEmpty()) {
 			all.add(SoftwareAL);
 		}
+	}
+	
+	@Test
+	public void runIndex()
+	{
+		String s = "HiHi there Hi Jaikr re Hi Shubhiam re";
+		String comVal = "Hi";
+
+	    int count = 0;
+	    int index = 1;
+	System.out.println(s.indexOf(comVal,index));
+	s.indexOf(comVal,index);
 	}
 }
