@@ -168,8 +168,9 @@ public class MultipleProductTest extends BaseTest {
 				String expectedValue = expectd.get(key);
 				String actualValue = actual.get(key);
 
-				// System.out.println("I am excpecting " + expectedValue + " But i got " +
-				// actualValue);
+				
+				 System.out.println("I am excpecting " + expectedValue + " But i got " +
+				 actualValue);
 
 				if (expectedValue != null && !expectedValue.isEmpty()) {
 					if (actualValue == null) {
